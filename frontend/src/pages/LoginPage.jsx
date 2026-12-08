@@ -10,6 +10,7 @@ function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
+  const [selectedRole, setSelectedRole] = useState('customer');
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [loading, setLoading] = useState(false);
@@ -68,6 +69,22 @@ function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit}>
+            {!isRegister && (
+              <div className="form-group">
+                <label htmlFor="role">Role</label>
+                <select
+                  id="role"
+                  className="form-control"
+                  value={selectedRole}
+                  onChange={(e) => setSelectedRole(e.target.value)}
+                >
+                  <option value="customer">Customer</option>
+                  <option value="agent">Delivery Agent</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </div>
+            )}
+
             {isRegister && (
               <div className="form-group">
                 <label htmlFor="name">Full Name</label>
