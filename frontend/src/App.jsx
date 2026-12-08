@@ -17,7 +17,7 @@ function App() {
         <Route
           path="/book"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requiredRole="customer">
               <BookParcelPage />
             </ProtectedRoute>
           }
@@ -25,7 +25,7 @@ function App() {
         <Route
           path="/my-parcels"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requiredRole="customer">
               <MyParcelsPage />
             </ProtectedRoute>
           }

@@ -43,7 +43,7 @@ function LoginPage() {
         setSuccessMsg('Account created successfully. Please sign in.');
       } else {
         login(data.customer, data.token);
-        navigate('/my-parcels');
+        navigate(data.customer.role === 'agent' ? '/agent' : '/my-parcels');
       }
     } catch (err) {
       setError(err.message);

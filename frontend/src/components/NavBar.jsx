@@ -13,10 +13,12 @@ function NavBar() {
     navigate('/');
   }
 
+  const homePath = !token ? '/' : role === 'agent' ? '/agent' : '/my-parcels';
+
   return (
     <nav className="navbar">
       <div className="navbar-inner">
-        <Link to={token ? '/my-parcels' : '/'} className="navbar-brand" onClick={() => setMenuOpen(false)}>
+        <Link to={homePath} className="navbar-brand" onClick={() => setMenuOpen(false)}>
           <span className="brand-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M16.5 9.4 7.55 4.24" />
@@ -62,20 +64,24 @@ function NavBar() {
             </NavLink>
           ) : (
             <>
-              <NavLink
-                to="/book"
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                Book Parcel
-              </NavLink>
-              <NavLink
-                to="/my-parcels"
-                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                My Parcels
-              </NavLink>
+              {role === 'customer' && (
+                <>
+                  <NavLink
+                    to="/book"
+                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Book Parcel
+                  </NavLink>
+                  <NavLink
+                    to="/my-parcels"
+                    className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    My Parcels
+                  </NavLink>
+                </>
+              )}
               {role === 'agent' && (
                 <NavLink
                   to="/agent"
