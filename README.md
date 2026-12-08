@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SwiftParcel Courier Booking & Tracking System
 
 **Course:** ITUE301 — Advanced Web Development Frameworks  
@@ -678,3 +679,6 @@ It demonstrates how frontend and backend technologies can be integrated to devel
 **Project:** SwiftParcel Courier Booking & Tracking System  
 **Subject:** ITUE301 — Advanced Web Development Frameworks  
 **Practical Examination:** Set A
+=======
+"# itue301-exam-d25it132-c" 
+>>>>>>> 904b6285bee248fa148089c456ec9314f5494ebf
